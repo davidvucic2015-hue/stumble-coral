@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: stumble-coral-app
+    runtime: node
+    plan: free
+    buildCommand: echo "nothing to build"
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DISCORD_WEBHOOK_URL
+        sync: false # you type this in Render's dashboard; it is never stored in GitHub

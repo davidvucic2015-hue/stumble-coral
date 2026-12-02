@@ -1,27 +1,43 @@
 # Stumble Coral
 
-Official website for Stumble Coral — a custom Stumble experience.
+Official website for Stumble Coral, with a Content Creator application form.
 
-Single-page site: everything (images, styles, scripts) lives in `index.html`, so there is nothing to build or install.
+- `index.html` — the website (images are embedded in the file)
+- `apply.html` — the application form (`/apply`)
+- `server.js` — tiny Node server: serves the pages and sends applications to a Discord channel
+- `render.yaml` — Render setup
 
-## Put it online with GitHub Pages (free)
+No dependencies, nothing to install.
 
-1. Go to https://github.com/new and create a **public** repository (for example `stumble-coral`).
-2. Click **uploading an existing file**, drag in `index.html`, `README.md` and `.nojekyll`, then **Commit changes**.
-3. Open the repository's **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick the **main** branch and the **/ (root)** folder, then **Save**.
-5. Wait a minute or two. Your site will be live at:
+## Host it on Render
 
-   `https://YOUR-USERNAME.github.io/stumble-coral/`
+1. Make a Discord webhook: in your Discord server open the channel's **Edit Channel → Integrations → Webhooks → New Webhook → Copy Webhook URL**.
+2. On https://dashboard.render.com click **New + → Web Service**, pick this repository.
+3. Settings:
+   - **Runtime:** Node
+   - **Build Command:** `echo ok`
+   - **Start Command:** `node server.js`
+   - **Instance type:** Free
+4. Under **Environment Variables** add `DISCORD_WEBHOOK_URL` and paste the webhook link as the value.
+5. Click **Create Web Service**. After a minute your site is live at the `.onrender.com` link at the top of the page.
 
-   Share that link and anyone can open it.
+Never put the webhook link in the code or on GitHub: anyone who sees it can post to your channel.
 
-Tip: name the repository `YOUR-USERNAME.github.io` to get the shorter address `https://YOUR-USERNAME.github.io/`.
+If `DISCORD_WEBHOOK_URL` is not set, applications are only written to the Render **Logs** tab.
+
+Free Render services go to sleep when nobody visits, so the first visit after a while can take about 30 seconds.
 
 ## Editing
 
-Open `index.html` in any text editor, change it, and commit the new version. GitHub Pages updates the site automatically.
+Change the file, commit it, and Render redeploys by itself (or use **Manual Deploy**).
 
-- Discord / download links: search for `discord.gg/4yF9xPw88`.
-- "Made by" name in the ticker and the features section: search for `MADE BY YEX`.
-- Creator application link: the **APPLY AS CONTENT CREATOR** button (currently `#`).
+- Discord / download links: search `discord.gg/4yF9xPw88`.
+- Questions in the application form: edit `apply.html` and the `fields` list in `server.js`.
+
+## Run it on your own computer
+
+```
+node server.js
+```
+
+Then open http://localhost:3000
